@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy import Column, Integer, String, Text, DateTime
 from app.database import Base
 
 
@@ -13,4 +13,8 @@ class Word(Base):
     difficulty_level = Column(Integer, default=1)
     level = Column(String, default="cet4", index=True)
     phonetic = Column(String, nullable=True)
+    # Richer dictionary data imported from the Anki vocabulary decks (2026-12).
+    meaning_full = Column(Text, nullable=True)
+    examples_en = Column(Text, nullable=True)
+    examples_cn = Column(Text, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)

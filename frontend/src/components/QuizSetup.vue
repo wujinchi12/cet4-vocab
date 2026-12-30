@@ -70,6 +70,7 @@ function start() {
     </div>
 
     <button class="btn-primary start-btn" @click="start">开始答题</button>
+    <router-link to="/dictation" class="dictation-link">想练听写？前往听写练习 →</router-link>
   </div>
 </template>
 
@@ -80,4 +81,12 @@ h3 { margin-bottom: 20px; }
 .field label { display: block; margin-bottom: 6px; font-size: 14px; color: var(--text-secondary); }
 .field select { width: 100%; }
 .start-btn { width: 100%; margin-top: 8px; }
+.dictation-link {
+  display: block;
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.dictation-link:hover { color: var(--accent-ink); }
 </style>

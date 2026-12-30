@@ -34,7 +34,7 @@ const words = ref([])
 const active = ref(0)
 const loading = ref(true)
 const paused = ref(false)
-const stats = ref({ cet4: 4420, cet6: 1665, papers: 5 })
+const stats = ref({ cet4: 4574, cet6: 1665, papers: 5 })
 let rotateTimer = null
 
 const current = computed(() => words.value[active.value] || null)
@@ -57,14 +57,14 @@ const steps = [
   {
     no: '01',
     title: '先认识',
-    body: '用闪卡过一遍今天的词。认识就翻面，不熟就多看一眼，不急着一次记住。',
+    body: '用闪卡过一遍今天的词，或者读一则小故事，把词放进情节与画面里。不急着一次记住。',
     to: '/flashcard',
     action: '闪卡复习',
   },
   {
     no: '02',
     title: '再检验',
-    body: '选择题、填空题、配对题轮换着来，把“看着眼熟”变成“真的会”。',
+    body: '选择题、填空题、配对题轮换着来，再到听写里听发音、拼一遍，把“看着眼熟”变成“真的会”。',
     to: '/quiz',
     action: '开始测验',
   },
@@ -80,12 +80,15 @@ const steps = [
 const tools = [
   { no: '01', to: '/words', label: '词汇表', note: '浏览与搜索四级 / 六级全部词条' },
   { no: '02', to: '/flashcard', label: '闪卡', note: '翻面记忆，间隔重复安排复习' },
-  { no: '03', to: '/quiz', label: '测验', note: '选择、填空、配对三种题型' },
-  { no: '04', to: '/wrong-answers', label: '错题本', note: '做错的词留在这里，直到真正掌握' },
-  { no: '05', to: '/favorites', label: '收藏库', note: '把想多看一眼的词收进来' },
-  { no: '06', to: '/real-exams', label: '真题库', note: '历年真题与听力原文 PDF' },
-  { no: '07', to: '/exam', label: '模拟测试', note: '限时模拟，提前适应考试节奏' },
-  { no: '08', to: '/leaderboard', label: '排行榜', note: '看看大家的学习进度' },
+  { no: '03', to: '/dictation', label: '听写练习', note: '听发音拼写单词，拼错自动进错题本' },
+  { no: '04', to: '/stories', label: '故事记词', note: '六则短故事，把四六级词汇放进情节与联想' },
+  { no: '05', to: '/grammar', label: '语法训练', note: '636 道语法填空与选择题，按分类和单元刷' },
+  { no: '06', to: '/quiz', label: '测验', note: '选择、填空、配对三种题型' },
+  { no: '07', to: '/wrong-answers', label: '错题本', note: '做错的词留在这里，直到真正掌握' },
+  { no: '08', to: '/favorites', label: '收藏库', note: '把想多看一眼的词收进来' },
+  { no: '09', to: '/real-exams', label: '真题库', note: '历年真题与听力原文 PDF' },
+  { no: '10', to: '/exam', label: '模拟测试', note: '限时模拟，提前适应考试节奏' },
+  { no: '11', to: '/leaderboard', label: '排行榜', note: '看看大家的学习进度' },
 ]
 
 function shuffle(list) {
@@ -176,7 +179,7 @@ onBeforeUnmount(stopRotation)
         <p class="kicker mono"><span class="kicker-dot" aria-hidden="true"></span> CET · 四六级词汇</p>
         <h1 id="hero-title">一个词，<br><span class="mark">一个词</span>地记住。</h1>
         <p class="lede">
-          不追求一次背完。每天认识几个词，让闪卡、测验和间隔重复，陪你把它们留到最后。
+          不追求一次背完。每天认识几个词，让闪卡、故事、听写、语法练习和间隔重复，陪你把它们留到最后。
         </p>
         <div class="hero-actions">
           <router-link :to="auth.isLoggedIn ? '/flashcard' : '/register'" class="cta-primary">

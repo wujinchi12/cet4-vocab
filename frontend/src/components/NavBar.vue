@@ -15,6 +15,9 @@ function handleLogout() {
 const desktopItems = [
   { to: '/words', label: '词汇表' },
   { to: '/flashcard', label: '闪卡' },
+  { to: '/dictation', label: '听写' },
+  { to: '/stories', label: '故事' },
+  { to: '/grammar', label: '语法' },
   { to: '/quiz', label: '测验' },
   { to: '/wrong-answers', label: '错题本' },
   { to: '/favorites', label: '收藏库' },
@@ -27,6 +30,9 @@ const desktopItems = [
 const mobileItems = [
   { to: '/words', label: '词汇' },
   { to: '/flashcard', label: '闪卡' },
+  { to: '/dictation', label: '听写' },
+  { to: '/stories', label: '故事' },
+  { to: '/grammar', label: '语法' },
   { to: '/quiz', label: '测验' },
   { to: '/real-exams', label: '真题' },
   { to: '/exam', label: '模拟' },
@@ -274,12 +280,13 @@ const mobileItems = [
   .tab-item {
     position: relative;
     flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 3px;
-    padding: 10px 2px 9px;
+    padding: 10px 1px 9px;
     color: var(--muted);
     font-size: 11px;
     font-weight: 500;

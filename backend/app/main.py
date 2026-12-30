@@ -85,6 +85,14 @@ try:
 except Exception:
     pass
 
+# Import the Anki-derived CET-4 / CET-6 word bank once per database (idempotent,
+# guarded by a data_migrations row; existing word IDs and progress are kept).
+try:
+    from app.services.word_bank_sync import sync_word_bank_v2
+    sync_word_bank_v2()
+except Exception:
+    logger.exception("Word bank v2 sync failed")
+
 
 @app.get("/api/health")
 def health_check():

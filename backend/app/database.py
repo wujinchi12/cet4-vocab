@@ -33,6 +33,9 @@ def ensure_schema():
         "words": [
             ("level", "VARCHAR DEFAULT 'cet4'"),
             ("phonetic", "VARCHAR"),
+            ("meaning_full", "TEXT"),
+            ("examples_en", "TEXT"),
+            ("examples_cn", "TEXT"),
         ],
     }
     with engine.connect() as conn:

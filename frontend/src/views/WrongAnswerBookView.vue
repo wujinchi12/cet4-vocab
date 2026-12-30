@@ -13,6 +13,18 @@ const showConfirmClear = ref(false)
 
 const totalPages = computed(() => Math.ceil(total.value / size) || 1)
 
+const quizTypeLabels = {
+  choice: '选择题',
+  fill: '填空题',
+  match: '配对题',
+  listening: '听音辨义',
+  spelling: '拼写训练',
+  dictation: '听写',
+}
+function quizTypeLabel(type) {
+  return quizTypeLabels[type] || type || ''
+}
+
 let searchTimer = null
 watch(searchQuery, () => {
   clearTimeout(searchTimer)
@@ -105,7 +117,7 @@ onMounted(fetchData)
             <span class="value success">{{ item.correct_answer }}</span>
           </div>
           <div class="meta">
-            <span class="quiz-type">{{ item.quiz_type === 'choice' ? '选择题' : item.quiz_type === 'fill' ? '填空题' : item.quiz_type === 'match' ? '配对题' : item.quiz_type || '' }}</span>
+            <span class="quiz-type">{{ quizTypeLabel(item.quiz_type) }}</span>
             <span class="time">{{ new Date(item.created_at).toLocaleDateString() }}</span>
           </div>
         </div>

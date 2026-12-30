@@ -14,6 +14,9 @@ class WordOut(BaseModel):
 
 
 class WordDetailOut(WordOut):
+    meaning_full: str | None = None
+    examples_en: str | None = None
+    examples_cn: str | None = None
     user_status: str | None = None
     correct_count: int | None = None
     wrong_count: int | None = None
