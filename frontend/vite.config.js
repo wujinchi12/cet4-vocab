@@ -12,20 +12,15 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,svg,png,jpg,gif,woff,woff2}'],
         runtimeCaching: [
           {
-            urlPattern: /^https?:\/\/.*\/api\/words.*/,
+            // Only the public, non-personalised word catalogue may be cached.
+            // Authenticated endpoints (/api/progress, /api/favorites,
+            // /api/quiz/history, /api/admin/* ...) must never be written to
+            // Cache Storage: Workbox keys entries by URL only, not by token.
+            urlPattern: /\/api\/words(?:[/?]|$)/,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'api-words',
               expiration: { maxEntries: 50, maxAgeSeconds: 7 * 24 * 60 * 60 },
-              networkTimeoutSeconds: 3,
-            },
-          },
-          {
-            urlPattern: /^https?:\/\/.*\/api\/.*/,
-            handler: 'NetworkFirst',
-            options: {
-              cacheName: 'api-cache',
-              expiration: { maxEntries: 30, maxAgeSeconds: 24 * 60 * 60 },
               networkTimeoutSeconds: 3,
             },
           },

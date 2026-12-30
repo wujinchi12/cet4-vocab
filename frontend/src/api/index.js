@@ -59,6 +59,17 @@ export const submitFeedback = (data) => api.post('/feedback', data)
 export const getLeaderboard = (limit = 50) => api.get('/leaderboard', { params: { limit } })
 
 // Admin
+// Exchange the long-lived ADMIN_KEY for a short-lived admin JWT.  The raw key
+// is sent only to this endpoint and is not stored in the browser afterwards.
+const adminSessionApi = axios.create({
+  baseURL: import.meta.env.VITE_API_BASE || '/api',
+  headers: { 'Content-Type': 'application/json' },
+})
+
+export const createAdminSession = (adminKey) => adminSessionApi.post('/admin/session', null, {
+  headers: { 'X-Admin-Key': adminKey },
+})
+
 const adminApi = (token) => axios.create({
   baseURL: import.meta.env.VITE_API_BASE || '/api',
   headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },

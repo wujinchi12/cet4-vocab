@@ -19,7 +19,11 @@ git push -u origin master
 2. 选择 `cet4-vocab` 仓库
 3. Railway 会自动检测 Python 项目 (runtime.txt → Python 3.12)
 4. 设置环境变量 (Settings → Variables):
-   - `SECRET_KEY`: 一个随机字符串 (建议用 `openssl rand -hex 32` 生成)
+   - `SECRET_KEY`（**必填**）：至少 32 字符的随机字符串，例如 `python -c "import secrets; print(secrets.token_hex(32))"`。
+     未设置或仍是旧默认值时后端会**拒绝启动**（不再有硬编码兜底密钥）。更换后所有已登录用户需重新登录。
+   - `ADMIN_KEY`（**必填才能用管理后台**）：至少 24 字符的随机字符串，例如 `python -c "import secrets; print(secrets.token_hex(24))"`。
+     未设置时普通用户功能正常，但 `/api/admin/*` 全部返回 503。后台登录改为用该 key 换取 2 小时有效的管理员 JWT。
+   - `ADMIN_TOKEN_EXPIRE_MINUTES`（可选，默认 120，范围 5–1440）：管理员 JWT 有效期（分钟）。
    - `DATABASE_URL`: `sqlite:///./cet4_vocab.db` (如需持久化，挂载 Volume 后改为 `sqlite:////data/cet4_vocab.db`)
    - `CORS_ORIGINS`: `https://你的vercel域名.vercel.app`
 5. 设置 Start Command: `cd backend && gunicorn -w 4 -k uvicorn.workers.UvicornWorker app.main:app --bind 0.0.0.0:$PORT`

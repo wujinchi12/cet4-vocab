@@ -1,9 +1,11 @@
+import logging
 import os
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from app.database import engine, Base, ensure_schema
+from app import models  # noqa: F401  # register all ORM models before create_all
 
 Base.metadata.create_all(bind=engine)
 ensure_schema()
@@ -16,20 +18,17 @@ except Exception:
     pass
 
 app = FastAPI(title="CET Vocabulary API")
+logger = logging.getLogger(__name__)
 
 
 @app.exception_handler(Exception)
 async def global_exception_handler(request: Request, exc: Exception):
-    import logging
-    import traceback
-    logging.getLogger(__name__).error(f"Unhandled error: {exc}", exc_info=True)
+    # Log the full stack trace server-side, but never return exception details
+    # or tracebacks to the client (they can contain SQL, paths and secrets).
+    logger.exception("Unhandled error on %s %s", request.method, request.url.path)
     return JSONResponse(
         status_code=500,
-        content={
-            "detail": str(exc),
-            "type": type(exc).__name__,
-            "traceback": traceback.format_exc(),
-        },
+        content={"detail": "Internal server error"},
     )
 
 cors_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")

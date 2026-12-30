@@ -1,3 +1,4 @@
+import logging
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session, joinedload
 from sqlalchemy import func
@@ -6,12 +7,15 @@ from app.auth import get_current_user
 from app.models.user import User
 from app.models.word import Word
 from app.models.exam import ExamPaper, ExamQuestion, ExamHistory
+from app.routes.admin import require_admin
 
 router = APIRouter(prefix="/api/exam", tags=["exam"])
+logger = logging.getLogger(__name__)
 
 
 @router.post("/cleanup")
-def cleanup_duplicates(db: Session = Depends(get_db)):
+def cleanup_duplicates(db: Session = Depends(get_db), admin: dict = Depends(require_admin)):
+    """Admin-only maintenance: remove duplicate exam papers by year."""
     dupes = (
         db.query(ExamPaper.year, func.count(ExamPaper.id))
         .group_by(ExamPaper.year)
@@ -28,6 +32,12 @@ def cleanup_duplicates(db: Session = Depends(get_db)):
             db.query(ExamPaper).filter(ExamPaper.id == rid).delete()
         removed += len(remove)
     db.commit()
+    if removed:
+        logger.info(
+            "Admin action=cleanup_exam_duplicates jti=%s removed=%s",
+            admin.get("jti"),
+            removed,
+        )
     return {"removed_duplicate_papers": removed}
 
 

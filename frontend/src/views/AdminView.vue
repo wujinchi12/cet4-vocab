@@ -125,7 +125,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { getAdminUsers, deleteAdminUser, resetUserPassword, getAdminFeedback } from '../api'
+import { createAdminSession, getAdminUsers, deleteAdminUser, resetUserPassword, getAdminFeedback } from '../api'
 
 const adminToken = ref(sessionStorage.getItem('admin_token') || '')
 const keyInput = ref('')
@@ -138,15 +138,40 @@ const activeTab = ref('users')
 const resetModal = ref({ show: false, username: '', newPassword: '' })
 const deleteModal = ref({ show: false, id: null, username: '' })
 
+function handleAdminError(err) {
+  const status = err?.response?.status
+  if (status === 401) {
+    logout()
+    loginError.value = '登录已过期，请重新输入 Admin Key'
+    return true
+  }
+  if (status === 503) {
+    loginError.value = '后台尚未配置管理员密钥，暂时无法登录'
+    return true
+  }
+  return false
+}
+
 async function login() {
   loginError.value = ''
+  const key = keyInput.value.trim()
+  if (!key) {
+    loginError.value = '请输入 Admin Key'
+    return
+  }
   try {
-    await getAdminUsers(keyInput.value)
-    adminToken.value = keyInput.value
-    sessionStorage.setItem('admin_token', keyInput.value)
+    // Exchange the bootstrap key for a short-lived admin JWT; the raw key is
+    // never persisted in sessionStorage/localStorage.
+    const { data } = await createAdminSession(key)
+    adminToken.value = data.access_token
+    sessionStorage.setItem('admin_token', data.access_token)
+    keyInput.value = ''
     await fetchUsers()
-  } catch {
-    loginError.value = 'Admin Key 无效'
+  } catch (err) {
+    const status = err?.response?.status
+    if (status === 503) loginError.value = '后台尚未配置管理员密钥，暂时无法登录'
+    else if (status === 403) loginError.value = 'Admin Key 无效'
+    else loginError.value = '登录失败，请稍后重试'
   }
 }
 
@@ -154,6 +179,7 @@ function logout() {
   adminToken.value = ''
   sessionStorage.removeItem('admin_token')
   users.value = []
+  feedbacks.value = []
 }
 
 async function fetchUsers() {
@@ -161,6 +187,8 @@ async function fetchUsers() {
   try {
     const { data } = await getAdminUsers(adminToken.value)
     users.value = data.users
+  } catch (err) {
+    if (!handleAdminError(err)) loginError.value = '加载用户列表失败，请稍后重试'
   } finally {
     loading.value = false
   }
@@ -171,6 +199,8 @@ async function fetchFeedback() {
   try {
     const { data } = await getAdminFeedback(adminToken.value)
     feedbacks.value = data.feedback
+  } catch (err) {
+    if (!handleAdminError(err)) loginError.value = '加载反馈列表失败，请稍后重试'
   } finally {
     loading.value = false
   }
@@ -188,14 +218,22 @@ async function deleteU(u) {
 }
 
 async function confirmDelete() {
-  await deleteAdminUser(adminToken.value, deleteModal.value.id)
-  deleteModal.value.show = false
-  await fetchUsers()
+  try {
+    await deleteAdminUser(adminToken.value, deleteModal.value.id)
+    deleteModal.value.show = false
+    await fetchUsers()
+  } catch (err) {
+    if (!handleAdminError(err)) loginError.value = '删除用户失败，请稍后重试'
+  }
 }
 
 async function resetPw(u) {
-  const { data } = await resetUserPassword(adminToken.value, u.id)
-  resetModal.value = { show: true, username: data.username, newPassword: data.new_password }
+  try {
+    const { data } = await resetUserPassword(adminToken.value, u.id)
+    resetModal.value = { show: true, username: data.username, newPassword: data.new_password }
+  } catch (err) {
+    if (!handleAdminError(err)) loginError.value = '重置密码失败，请稍后重试'
+  }
 }
 
 function formatDate(iso) {

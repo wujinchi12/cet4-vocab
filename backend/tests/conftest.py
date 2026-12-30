@@ -1,4 +1,13 @@
+import os
+
 import pytest
+
+# The application intentionally has no hard-coded secret fallbacks.  Tests set
+# deterministic, test-only values before importing app.main.
+os.environ.setdefault("SECRET_KEY", "pytest-only-signing-key-0123456789abcdef")
+os.environ.setdefault("ADMIN_KEY", "pytest-only-admin-key-0123456789abcdef")
+os.environ.setdefault("DATABASE_URL", "sqlite:///./test_bootstrap.db")
+
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker

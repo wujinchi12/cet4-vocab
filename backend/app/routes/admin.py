@@ -1,5 +1,6 @@
-import os
+import logging
 import secrets
+from datetime import datetime, timezone
 from fastapi import APIRouter, Depends, HTTPException, Header
 from sqlalchemy.orm import Session
 from sqlalchemy import func
@@ -8,24 +9,58 @@ from app.models.user import User
 from app.models.user_progress import UserProgress
 from app.models.quiz_history import QuizHistory
 from app.models.feedback import Feedback
-from app.auth import hash_password
+from app.auth import create_admin_token, decode_admin_token, hash_password
+from app.config import get_admin_key
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
+logger = logging.getLogger(__name__)
 
-ADMIN_KEY = os.getenv("ADMIN_KEY", "admin-secret-change-me")
+
+def require_admin(authorization: str | None = Header(default=None)) -> dict:
+    """Accept only a short-lived admin JWT minted by POST /api/admin/session."""
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(
+            status_code=401,
+            detail="Missing admin token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    token = authorization.removeprefix("Bearer ").strip()
+    if not token:
+        raise HTTPException(
+            status_code=401,
+            detail="Missing admin token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return decode_admin_token(token)
 
 
-def require_admin(authorization: str = Header(...)):
-    if not authorization.startswith("Bearer "):
-        raise HTTPException(status_code=401, detail="Missing admin token")
-    token = authorization.removeprefix("Bearer ")
-    if token != ADMIN_KEY:
-        raise HTTPException(status_code=403, detail="Invalid admin token")
-    return token
+@router.post("/session")
+def create_admin_session(x_admin_key: str = Header(..., alias="X-Admin-Key")):
+    """Exchange the long-lived ADMIN_KEY for a short-lived admin JWT.
+
+    The bootstrap key is only accepted by this endpoint (constant-time
+    comparison) and is never stored in the browser after the exchange.
+    """
+    configured = get_admin_key()
+    if not configured:
+        logger.error("Admin session rejected: ADMIN_KEY is missing or insecure")
+        raise HTTPException(status_code=503, detail="Admin access is not configured")
+    if not secrets.compare_digest(x_admin_key.encode("utf-8"), configured.encode("utf-8")):
+        logger.warning("Admin session rejected: invalid key")
+        raise HTTPException(status_code=403, detail="Invalid admin key")
+
+    token, payload = create_admin_token()
+    logger.info(
+        "Admin session issued jti=%s expires_at=%s",
+        payload["jti"],
+        datetime.fromtimestamp(payload["exp"], tz=timezone.utc).isoformat(),
+    )
+    expires_in = int(payload["exp"] - payload["iat"])
+    return {"access_token": token, "token_type": "bearer", "expires_in": expires_in}
 
 
 @router.get("/users")
-def list_users(db: Session = Depends(get_db), _=Depends(require_admin)):
+def list_users(db: Session = Depends(get_db), _admin: dict = Depends(require_admin)):
     users = db.query(User).order_by(User.created_at.desc()).all()
     result = []
     for u in users:
@@ -52,7 +87,7 @@ def list_users(db: Session = Depends(get_db), _=Depends(require_admin)):
 
 
 @router.get("/users/{user_id}")
-def get_user(user_id: int, db: Session = Depends(get_db), _=Depends(require_admin)):
+def get_user(user_id: int, db: Session = Depends(get_db), _admin: dict = Depends(require_admin)):
     u = db.query(User).filter(User.id == user_id).first()
     if not u:
         raise HTTPException(status_code=404, detail="User not found")
@@ -92,30 +127,43 @@ def get_user(user_id: int, db: Session = Depends(get_db), _=Depends(require_admi
 
 
 @router.delete("/users/{user_id}")
-def delete_user(user_id: int, db: Session = Depends(get_db), _=Depends(require_admin)):
+def delete_user(user_id: int, db: Session = Depends(get_db), admin: dict = Depends(require_admin)):
     u = db.query(User).filter(User.id == user_id).first()
     if not u:
         raise HTTPException(status_code=404, detail="User not found")
+    username = u.username
     db.query(UserProgress).filter(UserProgress.user_id == user_id).delete()
     db.query(QuizHistory).filter(QuizHistory.user_id == user_id).delete()
     db.delete(u)
     db.commit()
-    return {"detail": f"User '{u.username}' deleted"}
+    logger.info(
+        "Admin action=delete_user jti=%s target_user_id=%s username=%s",
+        admin.get("jti"),
+        user_id,
+        username,
+    )
+    return {"detail": f"User '{username}' deleted"}
 
 
 @router.post("/users/{user_id}/reset-password")
-def reset_password(user_id: int, db: Session = Depends(get_db), _=Depends(require_admin)):
+def reset_password(user_id: int, db: Session = Depends(get_db), admin: dict = Depends(require_admin)):
     u = db.query(User).filter(User.id == user_id).first()
     if not u:
         raise HTTPException(status_code=404, detail="User not found")
     new_password = secrets.token_urlsafe(10)
     u.password_hash = hash_password(new_password)
     db.commit()
+    logger.info(
+        "Admin action=reset_password jti=%s target_user_id=%s username=%s",
+        admin.get("jti"),
+        user_id,
+        u.username,
+    )
     return {"detail": "Password reset", "username": u.username, "new_password": new_password}
 
 
 @router.get("/feedback")
-def list_feedback(db: Session = Depends(get_db), _=Depends(require_admin)):
+def list_feedback(db: Session = Depends(get_db), _admin: dict = Depends(require_admin)):
     items = db.query(Feedback).order_by(Feedback.created_at.desc()).all()
     return {
         "feedback": [
