@@ -124,7 +124,7 @@ onMounted(fetchData)
 .wrong-book { max-width: 700px; margin: 0 auto; }
 .search-input {
   width: 100%; padding: 10px 14px; font-size: 14px;
-  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  background: rgba(22,22,21,0.04); border: 1px solid var(--border);
   border-radius: var(--radius); color: var(--text); outline: none;
   transition: border-color 0.2s; margin-bottom: 12px; box-sizing: border-box;
 }
@@ -145,7 +145,7 @@ onMounted(fetchData)
   background: none; border: none; padding: 4px 8px; border-radius: 4px;
   transition: color 0.2s, background 0.2s;
 }
-.remove-btn:hover { color: var(--danger); background: rgba(248,113,113,0.1); }
+.remove-btn:hover { color: var(--danger); background: rgba(185,56,50,0.1); }
 
 .answer-info { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
 .label { color: var(--text-secondary); margin-right: 6px; }

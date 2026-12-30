@@ -72,15 +72,15 @@ h2 { margin-bottom: 16px; }
 .review-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .review-header h3 { margin: 0; }
 .auto-added-tag {
-  font-size: 12px; color: var(--success); background: rgba(52,211,153,0.12);
+  font-size: 12px; color: var(--success); background: rgba(31,122,85,0.12);
   padding: 4px 10px; border-radius: 12px; white-space: nowrap;
 }
 .answer-row {
   display: flex; align-items: center; gap: 12px;
   padding: 10px 14px; border-radius: 6px; margin-bottom: 6px; font-size: 14px;
 }
-.answer-row.correct { background: rgba(52,211,153,0.12); }
-.answer-row.wrong { background: rgba(248,113,113,0.12); }
+.answer-row.correct { background: rgba(31,122,85,0.12); }
+.answer-row.wrong { background: rgba(185,56,50,0.12); }
 .word { font-weight: 600; min-width: 100px; }
 .your-answer { color: var(--text-secondary); }
 .correct-answer { color: var(--success); font-weight: 500; }

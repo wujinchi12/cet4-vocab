@@ -74,7 +74,7 @@ h3 { margin-bottom: 12px; }
 .bars { display: flex; align-items: flex-end; gap: 10px; height: 150px; min-width: fit-content; }
 .bar-col { flex: 0 0 36px; display: flex; flex-direction: column; align-items: center; min-width: 36px; }
 .bar-value { font-size: 11px; color: var(--text-secondary); margin-bottom: 3px; }
-.bar-track { width: 100%; flex: 1; background: rgba(255,255,255,0.04); border-radius: 4px 4px 0 0; position: relative; }
+.bar-track { width: 100%; flex: 1; background: rgba(22,22,21,0.04); border-radius: 4px 4px 0 0; position: relative; }
 .bar-fill { position: absolute; bottom: 0; width: 100%; border-radius: 4px 4px 0 0; transition: height 0.3s; }
 .bar-label { font-size: 11px; color: var(--text-secondary); margin-top: 4px; white-space: nowrap; }
 </style>

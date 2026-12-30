@@ -97,6 +97,20 @@ static_dir = os.path.join(os.path.dirname(__file__), "..", "static")
 if not os.path.isdir(static_dir):
     static_dir = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "dist")
 if os.path.isdir(static_dir):
+    _STATIC_MEDIA_TYPES = {
+        ".woff2": "font/woff2",
+        ".woff": "font/woff",
+        ".ttf": "font/ttf",
+        ".webmanifest": "application/manifest+json",
+    }
+
+    def _resolve_static(full_path: str) -> str | None:
+        """Resolve a request path inside static_dir, rejecting traversal."""
+        root = os.path.realpath(static_dir)
+        candidate = os.path.realpath(os.path.join(root, full_path))
+        if candidate != root and not candidate.startswith(root + os.sep):
+            return None
+        return candidate
 
     @app.get("/{full_path:path}")
     async def serve_spa(full_path: str):
@@ -104,11 +118,14 @@ if os.path.isdir(static_dir):
         if full_path.startswith("api/"):
             raise HTTPException(status_code=404, detail="Not Found")
         # If the path matches a real file, serve it
-        file_path = os.path.join(static_dir, full_path)
-        if os.path.isfile(file_path):
+        file_path = _resolve_static(full_path)
+        if file_path and os.path.isfile(file_path):
+            media_type = _STATIC_MEDIA_TYPES.get(os.path.splitext(file_path)[1].lower())
+            if media_type:
+                return FileResponse(file_path, media_type=media_type)
             return FileResponse(file_path)
         # Index directory requests (e.g. /admin/ -> /admin/index.html)
-        if os.path.isdir(file_path) and os.path.isfile(os.path.join(file_path, "index.html")):
+        if file_path and os.path.isdir(file_path) and os.path.isfile(os.path.join(file_path, "index.html")):
             return FileResponse(os.path.join(file_path, "index.html"))
         # SPA fallback: all unmatched paths serve index.html
         index = os.path.join(static_dir, "index.html")

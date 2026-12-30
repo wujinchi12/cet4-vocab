@@ -1,12 +1,10 @@
 <script setup>
 import NavBar from './components/NavBar.vue'
 import Footer from './components/Footer.vue'
-import ParticleBackground from './components/ParticleBackground.vue'
 </script>
 
 <template>
-  <ParticleBackground />
-  <div class="app-content">
+  <div class="app-shell">
     <NavBar />
     <main>
       <router-view />
@@ -16,15 +14,16 @@ import ParticleBackground from './components/ParticleBackground.vue'
 </template>
 
 <style scoped>
-.app-content {
-  position: relative;
-  z-index: 1;
-  margin-left: 210px;
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
 }
-@media (max-width: 768px) {
-  .app-content {
-    margin-left: 0;
-    padding-bottom: 64px;
+
+@media (max-width: 1024px) {
+  .app-shell {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
   }
 }
 </style>

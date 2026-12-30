@@ -85,17 +85,17 @@ onMounted(() => {
 .chinese-word { font-size: 36px; font-weight: 700; color: var(--text); }
 .speak-btn {
   display: block; margin: 12px auto 0; width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border); background: rgba(22,22,21,0.04);
   font-size: 20px; cursor: pointer; transition: all 0.15s;
 }
-.speak-btn:hover:not(:disabled) { border-color: var(--primary); background: rgba(99,102,241,0.1); }
-.speak-btn.playing { border-color: var(--primary); background: rgba(99,102,241,0.15); }
+.speak-btn:hover:not(:disabled) { border-color: var(--primary); background: rgba(0,102,204,0.1); }
+.speak-btn.playing { border-color: var(--primary); background: rgba(0,102,204,0.15); }
 .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .spell-form { display: flex; gap: 12px; }
 .spell-input {
   flex: 1; padding: 12px 16px; font-size: 20px;
-  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  background: rgba(22,22,21,0.04); border: 1px solid var(--border);
   border-radius: var(--radius); color: var(--text); outline: none;
   transition: border-color 0.2s; text-align: center;
 }

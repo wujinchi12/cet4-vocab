@@ -103,8 +103,8 @@ onMounted(fetchData)
 .fav-count { font-size: 0.9rem; color: var(--text-secondary); }
 
 .toolbar { margin-bottom: 12px; }
-.btn-danger-text { color: #ef4444; border-color: rgba(239,68,68,0.3); }
-.btn-danger-text:hover { background: rgba(239,68,68,0.1); }
+.btn-danger-text { color: var(--danger); border-color: rgba(185,56,50,0.3); }
+.btn-danger-text:hover { background: rgba(185,56,50,0.1); }
 
 .confirm-overlay {
   position: fixed; inset: 0; background: rgba(0,0,0,0.5);
@@ -114,7 +114,7 @@ onMounted(fetchData)
 .confirm-card p { margin-bottom: 20px; }
 .confirm-btns { display: flex; gap: 12px; justify-content: center; }
 .btn-danger {
-  background: #ef4444; color: #fff; border: none; padding: 8px 20px;
+  background: var(--danger); color: #fff; border: none; padding: 8px 20px;
   border-radius: var(--radius); cursor: pointer; font-size: 14px;
 }
 
@@ -129,7 +129,7 @@ onMounted(fetchData)
   color: var(--text-secondary); font-size: 20px; cursor: pointer;
   flex-shrink: 0; margin-right: 8px; border-radius: 50%; transition: all 0.15s;
 }
-.remove-btn:hover { color: #ef4444; background: rgba(239,68,68,0.1); }
+.remove-btn:hover { color: var(--danger); background: rgba(185,56,50,0.1); }
 
 .pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; }
 .page-info { padding: 0 12px; font-size: 0.9rem; color: var(--text-secondary); min-width: 60px; text-align: center; }

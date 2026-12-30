@@ -53,16 +53,16 @@ onMounted(() => { playAudio() })
 .audio-section { margin-bottom: 24px; }
 .speak-btn.large {
   width: 64px; height: 64px; border-radius: 50%;
-  border: 2px solid var(--border); background: rgba(255,255,255,0.06);
+  border: 2px solid var(--border); background: rgba(22,22,21,0.06);
   color: var(--primary-light); font-size: 24px; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   margin: 0 auto 12px; padding: 0; transition: all 0.15s;
 }
-.speak-btn.large:hover { border-color: var(--primary); background: rgba(99,102,241,0.15); }
-.speak-btn.large.playing { border-color: var(--primary); background: rgba(99,102,241,0.2); animation: pulse 1s infinite; }
+.speak-btn.large:hover { border-color: var(--primary); background: rgba(0,102,204,0.15); }
+.speak-btn.large.playing { border-color: var(--primary); background: rgba(0,102,204,0.2); animation: pulse 1s infinite; }
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.3); }
-  50% { box-shadow: 0 0 0 12px rgba(99,102,241,0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,102,204,0.3); }
+  50% { box-shadow: 0 0 0 12px rgba(0,102,204,0); }
 }
 .hint-text { font-size: 14px; color: var(--text-secondary); }
 .fill-form { display: flex; gap: 12px; max-width: 400px; margin: 0 auto; }

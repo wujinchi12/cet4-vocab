@@ -54,7 +54,8 @@ watch(level, loadWords)
 </script>
 
 <template>
-  <div>
+  <div class="flashcard-page">
+    <p class="page-kicker mono">FLASHCARD REVIEW</p>
     <h2>闪卡复习</h2>
 
     <div v-if="loading" class="loading">加载中...</div>
@@ -78,9 +79,16 @@ watch(level, loadWords)
 </template>
 
 <style scoped>
-h2 { margin-bottom: 8px; }
+.flashcard-page { max-width: 640px; margin: 0 auto; }
+.page-kicker {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+h2 { margin-bottom: 8px; font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.03em; }
 .loading { text-align: center; padding: 40px; color: var(--text-secondary); }
-.finished { text-align: center; padding: 40px; }
+.finished { text-align: center; padding: 48px 32px; margin-top: 24px; }
 .finished h3 { margin-bottom: 8px; }
 .finished p { color: var(--text-secondary); margin-bottom: 20px; }
 </style>

@@ -258,7 +258,7 @@ if (adminToken.value) fetchUsers()
 .login-card input {
   width: 100%; padding: 10px 14px; margin-bottom: 14px;
   border: 1px solid var(--border); border-radius: var(--radius); font-size: 1rem;
-  background: rgba(255,255,255,0.05); color: var(--text);
+  background: rgba(22,22,21,0.05); color: var(--text);
 }
 .login-card button {
   width: 100%; padding: 11px; font-size: 1rem;
@@ -279,26 +279,26 @@ if (adminToken.value) fetchUsers()
   padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border);
 }
 .user-table th {
-  background: rgba(255,255,255,0.03); font-weight: 600;
+  background: rgba(22,22,21,0.03); font-weight: 600;
   white-space: nowrap; font-size: 0.8rem; color: var(--text-secondary);
   text-transform: uppercase; letter-spacing: 0.5px;
 }
 .user-table tbody tr { transition: background 0.15s; }
-.user-table tbody tr:hover { background: rgba(255,255,255,0.04); }
+.user-table tbody tr:hover { background: rgba(22,22,21,0.04); }
 .user-table tbody tr:last-child td { border-bottom: none; }
 
 .actions { display: flex; gap: 6px; }
 
 .btn-sm {
-  padding: 4px 10px; font-size: 0.8rem; border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 6px; cursor: pointer; background: rgba(255,255,255,0.06); color: var(--text);
+  padding: 4px 10px; font-size: 0.8rem; border: 1px solid rgba(22,22,21,0.12);
+  border-radius: 6px; cursor: pointer; background: rgba(22,22,21,0.06); color: var(--text);
   transition: background 0.15s;
 }
-.btn-sm:hover { background: rgba(255,255,255,0.12); }
-.btn-danger { color: #f87171; border-color: rgba(248,113,113,0.3); }
-.btn-danger:hover { background: rgba(248,113,113,0.15); }
-.btn-danger-outline { color: #f87171; border-color: rgba(248,113,113,0.3); }
-.btn-danger-outline:hover { background: rgba(248,113,113,0.15); }
+.btn-sm:hover { background: rgba(22,22,21,0.12); }
+.btn-danger { color: var(--danger); border-color: rgba(185,56,50,0.3); }
+.btn-danger:hover { background: rgba(185,56,50,0.15); }
+.btn-danger-outline { color: var(--danger); border-color: rgba(185,56,50,0.3); }
+.btn-danger-outline:hover { background: rgba(185,56,50,0.15); }
 
 .modal-overlay {
   position: fixed; inset: 0; background: rgba(0,0,0,0.6);
@@ -306,20 +306,20 @@ if (adminToken.value) fetchUsers()
   backdrop-filter: blur(4px);
 }
 .modal {
-  background: #1a1a2e; padding: 28px; border-radius: 12px; max-width: 420px;
-  width: 90%; box-shadow: 0 8px 30px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08);
+  background: var(--canvas); padding: 28px; border-radius: 12px; max-width: 420px;
+  width: 90%; box-shadow: 0 8px 30px rgba(0,0,0,0.4); border: 1px solid rgba(22,22,21,0.08);
 }
 .modal h3 { margin-bottom: 12px; }
 .modal p { margin-bottom: 6px; }
-.modal code { background: rgba(255,255,255,0.08); padding: 4px 8px; border-radius: 4px; font-size: 1rem; color: var(--primary-light); }
+.modal code { background: rgba(22,22,21,0.08); padding: 4px 8px; border-radius: 4px; font-size: 1rem; color: var(--primary-light); }
 .modal .hint { color: var(--text-secondary); font-size: 0.85rem; margin-top: 8px; }
 .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
 .modal button {
-  padding: 8px 18px; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px;
-  background: rgba(255,255,255,0.06); cursor: pointer; font-size: 0.9rem; color: var(--text);
+  padding: 8px 18px; border: 1px solid rgba(22,22,21,0.12); border-radius: 6px;
+  background: rgba(22,22,21,0.06); cursor: pointer; font-size: 0.9rem; color: var(--text);
   transition: background 0.15s;
 }
-.modal button:hover { background: rgba(255,255,255,0.1); }
+.modal button:hover { background: rgba(22,22,21,0.1); }
 .modal .btn-danger { background: #dc2626; color: #fff; border-color: #dc2626; }
 .modal .btn-danger:hover { background: #b91c1c; }
 
@@ -333,8 +333,8 @@ if (adminToken.value) fetchUsers()
   background: transparent; color: var(--text-secondary); cursor: pointer;
   font-size: 0.9rem; transition: all 0.15s;
 }
-.tab:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
-.tab.active { border-color: var(--primary); background: rgba(99,102,241,0.12); color: var(--primary-light); }
+.tab:hover { border-color: rgba(22,22,21,0.2); color: var(--text); }
+.tab.active { border-color: var(--primary); background: rgba(0,102,204,0.12); color: var(--primary-light); }
 
 .table-header {
   display: flex; align-items: center; justify-content: space-between;
@@ -345,8 +345,8 @@ if (adminToken.value) fetchUsers()
   display: inline-block; padding: 2px 10px; border-radius: 10px;
   font-size: 0.8rem; font-weight: 500;
 }
-.type-badge.suggestion { background: rgba(99,102,241,0.15); color: var(--primary-light); }
-.type-badge.bug { background: rgba(248,113,113,0.15); color: #f87171; }
+.type-badge.suggestion { background: rgba(0,102,204,0.15); color: var(--primary-light); }
+.type-badge.bug { background: rgba(185,56,50,0.15); color: var(--danger); }
 
 .content-cell { max-width: 300px; white-space: normal; word-break: break-word; }
 </style>

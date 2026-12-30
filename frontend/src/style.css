@@ -1,32 +1,101 @@
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Geist Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/geist-mono-latin.woff2') format('woff2-variations');
+}
+
+/*
+ * Hallmark · macrostructure: Editorial Index · tone: minimal / academic
+ * anchor hue: highlighter yellow + ink on paper white
+ * Reference DNA: adamperlis.com (open white space, small mono labels, one
+ * primary action per screen, a single signature object) adapted to CET study.
+ */
+:root {
+  /* Reference-derived palette */
+  --canvas: #ffffff;
+  --ink: #161615;
+  --ink-soft: #2b2b28;
+  --muted: #6f6f6a;
+  --faint: #c6c6c0;
+  --rule: #ebebe7;
+  --wash: #f5f5f2;
+  --chip: #efefeb;
+  --sun: #f2e97c;
+  --lilac: #f2e6fc;
+  --lilac-ink: #7e3bb5;
+  --tint-green: #dff1e8;
+  --tint-warm: #fdecc8;
+  --tint-blue: #ddeefc;
+  --glass: #009dff;
+  --accent-ink: #005fcc;
+
+  /* Typography */
+  --font-sans: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Legacy tokens kept so existing screens inherit the new skin */
+  --primary: var(--ink);
+  --primary-light: var(--accent-ink);
+  --primary-grad: linear-gradient(135deg, #2b2b28 0%, #161615 100%);
+  --accent: var(--glass);
+  --success: #1f7a55;
+  --danger: #b93832;
+  --warning: #9a5b0a;
+  --bg: var(--canvas);
+  --card-bg: #ffffff;
+  --card-bg-hover: var(--wash);
+  --text: var(--ink);
+  --text-secondary: var(--muted);
+  --border: var(--rule);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  /* Spacing / motion */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-soft: 0 1px 2px rgba(22, 22, 21, 0.04), 0 16px 40px rgba(22, 22, 21, 0.05);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-:root {
-  --primary: #7c3aed;
-  --primary-light: #a78bfa;
-  --primary-grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #a855f7 100%);
-  --accent: #22d3ee;
-  --success: #34d399;
-  --danger: #f87171;
-  --warning: #fbbf24;
-  --bg: #08070f;
-  --card-bg: rgba(255, 255, 255, 0.045);
-  --card-bg-hover: rgba(255, 255, 255, 0.09);
-  --text: #eef0f6;
-  --text-secondary: #9aa3b5;
-  --border: rgba(255, 255, 255, 0.09);
-  --radius: 16px;
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  background: #08070f;
-  color: var(--text);
+  font-family: var(--font-sans);
+  background: var(--canvas);
+  color: var(--ink);
   min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 #app {
@@ -37,10 +106,32 @@ body {
 
 main {
   flex: 1;
-  max-width: 960px;
+  max-width: 1120px;
   width: 100%;
   margin: 0 auto;
-  padding: 28px 20px;
+  padding: 36px 24px 72px;
+}
+
+h1, h2, h3, h4 {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--glass);
+  outline-offset: 3px;
 }
 
 button {
@@ -48,64 +139,105 @@ button {
   border: none;
   border-radius: 12px;
   padding: 10px 20px;
+  font-family: inherit;
   font-size: 15px;
   font-weight: 500;
-  transition: all 0.18s ease;
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
 
-button:hover { opacity: 0.9; transform: translateY(-1px); }
-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+button:hover { transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
 .btn-primary {
-  background: var(--primary-grad);
-  color: white;
-  box-shadow: 0 6px 24px rgba(124, 58, 237, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(22, 22, 21, 0.14);
 }
-.btn-primary:hover { box-shadow: 0 8px 32px rgba(124, 58, 237, 0.5); }
-.btn-success { background: var(--success); color: white; }
-.btn-danger { background: var(--danger); color: white; }
-.btn-outline {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-.btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+.btn-primary:hover { background: var(--ink-soft); box-shadow: 0 10px 28px rgba(22, 22, 21, 0.2); }
 
-input, select {
+.btn-success { background: var(--success); color: #ffffff; }
+.btn-success:hover { background: #196546; }
+.btn-danger { background: var(--danger); color: #ffffff; }
+.btn-danger:hover { background: #9f2f2a; }
+
+.btn-outline {
+  background: var(--canvas);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+.btn-outline:hover { background: var(--wash); border-color: var(--faint); }
+
+input, select, textarea {
   padding: 11px 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   border-radius: 12px;
+  font-family: inherit;
   font-size: 15px;
   outline: none;
-  transition: border-color 0.18s, box-shadow 0.18s;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text);
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+  background: var(--wash);
+  color: var(--ink);
 }
 
-input:focus, select:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+input::placeholder, textarea::placeholder { color: var(--muted); }
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--glass);
+  background: var(--canvas);
+  box-shadow: 0 0 0 4px rgba(0, 157, 255, 0.13);
 }
 
 .card {
   background: var(--card-bg);
   border-radius: var(--radius);
-  border: 1px solid var(--border);
-  padding: 20px;
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--rule);
+  padding: 24px;
+  box-shadow: 0 1px 2px rgba(22, 22, 21, 0.03);
 }
 
-a { color: var(--primary-light); text-decoration: none; }
-a:hover { text-decoration: none; }
+a {
+  color: var(--accent-ink);
+  text-decoration: none;
+  transition: color 0.18s var(--ease-out);
+}
+a:hover { color: var(--ink); }
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+::placeholder { opacity: 1; }
+
+/* Thin, quiet scrollbars on desktop */
+@media (min-width: 960px) {
+  * { scrollbar-width: thin; scrollbar-color: var(--faint) transparent; }
+}
+
+@media (max-width: 960px) {
+  main { padding: 24px 18px 56px; }
+}
 
 @media (max-width: 640px) {
-  main { padding: 18px 14px; }
-  input, select, button { font-size: 16px; }
+  main { padding: 20px 16px 48px; }
+  input, select, textarea, button { font-size: 16px; }
 }
 
 @media (max-width: 480px) {
-  main { padding: 14px 12px; }
+  main { padding: 16px 14px 40px; }
   h2 { font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

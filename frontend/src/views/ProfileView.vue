@@ -99,7 +99,7 @@ h2 { margin-bottom: 4px; }
   padding: 16px; text-decoration: none; color: var(--text);
   transition: border-color 0.15s, background 0.15s;
 }
-.quick-link:hover { border-color: var(--primary); background: rgba(99, 102, 241, 0.08); }
+.quick-link:hover { border-color: var(--primary); background: rgba(0, 102, 204, 0.08); }
 .quick-link:nth-child(3) { grid-column: 1 / -1; }
 .quick-title { font-size: 15px; font-weight: 600; }
 .quick-desc { font-size: 12px; color: var(--text-secondary); }

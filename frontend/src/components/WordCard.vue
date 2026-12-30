@@ -53,7 +53,7 @@ const posLabels = { 'n.': '名词', 'v.': '动词', 'adj.': '形容词', 'adv.':
   border-bottom: 1px solid var(--border);
   transition: background 0.1s;
 }
-.word-card:hover { background: rgba(255,255,255,0.06); }
+.word-card:hover { background: rgba(22,22,21,0.06); }
 .left {
   display: flex;
   align-items: center;
@@ -67,22 +67,22 @@ const posLabels = { 'n.': '名词', 'v.': '动词', 'adj.': '形容词', 'adv.':
   font-size: 18px; cursor: pointer; flex-shrink: 0; padding: 0;
   color: var(--text-secondary); transition: all 0.15s; line-height: 1;
 }
-.star-btn:hover { color: #fbbf24; }
-.star-btn.favorited { color: #fbbf24; }
+.star-btn:hover { color: var(--warning); }
+.star-btn.favorited { color: var(--warning); }
 .speak-btn {
   width: 26px; height: 26px; border-radius: 50%;
-  border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border); background: rgba(22,22,21,0.04);
   color: var(--text-secondary); font-size: 10px; cursor: pointer;
   display: flex; align-items: center; justify-content: center;
   padding: 0; transition: all 0.15s; flex-shrink: 0;
 }
-.speak-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(99,102,241,0.1); }
-.speak-btn.playing { border-color: var(--primary); color: var(--primary); background: rgba(99,102,241,0.15); }
+.speak-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(0,102,204,0.1); }
+.speak-btn.playing { border-color: var(--primary); color: var(--primary); background: rgba(0,102,204,0.15); }
 .english { font-weight: 600; font-size: 16px; color: var(--primary); white-space: nowrap; }
 .phonetic { font-size: 12px; color: var(--text-secondary); word-break: break-word; }
 .pos-badge {
   font-size: 11px; padding: 1px 6px; border-radius: 8px;
-  background: rgba(99,102,241,0.15); color: var(--primary);
+  background: rgba(0,102,204,0.15); color: var(--primary);
   flex-shrink: 0; white-space: nowrap;
 }
 .chinese {

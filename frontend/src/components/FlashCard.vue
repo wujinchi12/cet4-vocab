@@ -42,9 +42,9 @@ function flip() { flipped.value = !flipped.value }
 <style scoped>
 .flashcard {
   width: 100%;
-  max-width: 400px;
-  height: 240px;
-  margin: 0 auto;
+  max-width: 560px;
+  height: 320px;
+  margin: 24px auto 0;
   perspective: 800px;
   cursor: pointer;
   user-select: none;
@@ -53,7 +53,7 @@ function flip() { flipped.value = !flipped.value }
   position: relative;
   width: 100%;
   height: 100%;
-  transition: transform 0.4s;
+  transition: transform 0.45s var(--ease-out);
   transform-style: preserve-3d;
 }
 .flipped .card-inner { transform: rotateY(180deg); }
@@ -64,28 +64,44 @@ function flip() { flipped.value = !flipped.value }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  border-radius: 28px;
   border: 1px solid var(--border);
   background: var(--card-bg);
-  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-soft);
   backface-visibility: hidden;
-  padding: 20px;
+  padding: 28px;
   overflow-y: auto;
 }
-.card-back { transform: rotateY(180deg); }
-.word-text { font-size: 28px; font-weight: 700; }
+.card-back { transform: rotateY(180deg); background: var(--wash); }
+.word-text { font-size: clamp(30px, 4vw, 44px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
 .word-text.chinese {
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
   word-break: break-word;
   text-align: center;
 }
-.phonetic { font-size: 14px; color: var(--text-secondary); margin-top: 8px; }
-.hint { margin-top: 16px; font-size: 13px; color: var(--text-secondary); }
+.phonetic { font-size: 13px; color: var(--text-secondary); margin-top: 10px; }
+.hint { margin-top: 20px; font-size: 12px; color: var(--text-secondary); }
+.speak-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--wash);
+  color: var(--muted);
+  font-size: 11px;
+}
+.speak-btn:hover, .speak-btn.playing { background: var(--ink); color: #ffffff; border-color: var(--ink); transform: none; }
 
 @media (max-width: 480px) {
-  .flashcard { height: 200px; }
-  .word-text { font-size: 22px; }
-  .word-text.chinese { font-size: 15px; }
+  .flashcard { height: 260px; margin-top: 18px; }
+  .word-text { font-size: 32px; }
+  .word-text.chinese { font-size: 21px; }
 }
 </style>

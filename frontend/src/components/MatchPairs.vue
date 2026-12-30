@@ -74,7 +74,7 @@ const unmatchedRights = computed(() =>
   text-align: center;
 }
 .match-item:hover { border-color: var(--primary); }
-.match-item.selected { border-color: var(--primary); background: rgba(99,102,241,0.2); }
-.match-item.matched { border-color: var(--success); background: rgba(52,211,153,0.15); opacity: 0.7; cursor: default; }
+.match-item.selected { border-color: var(--primary); background: rgba(0,102,204,0.2); }
+.match-item.matched { border-color: var(--success); background: rgba(31,122,85,0.15); opacity: 0.7; cursor: default; }
 .match-item.right { color: var(--text-secondary); }
 </style>

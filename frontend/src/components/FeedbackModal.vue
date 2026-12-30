@@ -128,19 +128,19 @@ h2 { font-size: 1.25rem; margin-bottom: 16px; }
 .type-group { display: flex; gap: 10px; margin-bottom: 14px; }
 .type-btn {
   flex: 1; padding: 10px; border-radius: var(--radius);
-  border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border); background: rgba(22,22,21,0.03);
   color: var(--text-secondary); font-size: 0.9rem; cursor: pointer;
   transition: all 0.15s;
 }
 .type-btn.active {
-  border-color: var(--primary); background: rgba(99,102,241,0.15);
+  border-color: var(--primary); background: rgba(0,102,204,0.15);
   color: var(--primary-light);
 }
-.type-btn:hover:not(.active) { border-color: rgba(255,255,255,0.2); }
+.type-btn:hover:not(.active) { border-color: rgba(22,22,21,0.2); }
 
 .content-input {
   width: 100%; padding: 12px 14px; border-radius: var(--radius);
-  border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border); background: rgba(22,22,21,0.04);
   color: var(--text); font-size: 0.95rem; resize: vertical;
   font-family: inherit; margin-bottom: 10px;
 }
@@ -149,7 +149,7 @@ h2 { font-size: 1.25rem; margin-bottom: 16px; }
 
 .contact-input {
   width: 100%; padding: 10px 14px; border-radius: var(--radius);
-  border: 1px solid var(--border); background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border); background: rgba(22,22,21,0.04);
   color: var(--text); font-size: 0.9rem; margin-bottom: 10px;
 }
 .contact-input:focus { border-color: var(--primary); outline: none; }
@@ -162,7 +162,7 @@ h2 { font-size: 1.25rem; margin-bottom: 16px; }
 .check-icon {
   display: inline-flex; align-items: center; justify-content: center;
   width: 56px; height: 56px; border-radius: 50%;
-  background: rgba(52,211,153,0.15); color: var(--success);
+  background: rgba(31,122,85,0.15); color: var(--success);
   font-size: 28px; margin-bottom: 16px;
 }
 .success-state h2 { margin-bottom: 8px; }
