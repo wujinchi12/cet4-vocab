@@ -82,11 +82,16 @@ def enrich():
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
 
-    # Quick check: only parse docx if DB needs enrichment
+    # Quick check: only parse docx on a truly empty/small database.
+    #
+    # This legacy bootstrap hook matches words by (english, chinese).  Once the
+    # Anki-derived word bank (v2) is present, meanings are refreshed so those
+    # pairs no longer match the DOCX list and the hook would re-insert ~3591
+    # duplicate rows on every worker boot.  A populated database must never be
+    # "enriched" again; missing POS values are handled by the v2 repair
+    # migration instead.
     total = db.query(Word).count()
-    null_pos_count = db.query(Word).filter(Word.part_of_speech == None).count()
-
-    if total >= 4410 and null_pos_count == 0:
+    if total >= 4410:
         db.close()
         return
 

@@ -88,10 +88,17 @@ except Exception:
 # Import the Anki-derived CET-4 / CET-6 word bank once per database (idempotent,
 # guarded by a data_migrations row; existing word IDs and progress are kept).
 try:
-    from app.services.word_bank_sync import sync_word_bank_v2
+    from app.services.word_bank_sync import sync_word_bank_v2, repair_word_bank_v2
     sync_word_bank_v2()
 except Exception:
     logger.exception("Word bank v2 sync failed")
+
+# One-time repair for duplicate rows the legacy enrich hook added during the
+# first v2 rollout, plus a safe POS backfill so that hook stays dormant.
+try:
+    repair_word_bank_v2()
+except Exception:
+    logger.exception("Word bank v2 repair failed")
 
 
 @app.get("/api/health")
